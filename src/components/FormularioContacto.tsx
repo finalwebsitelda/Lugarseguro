@@ -1,6 +1,7 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { contacto } from '../data/clinica'
+import { rolarPara } from '../utils/rolarPara'
 
 import { tr } from '../i18n/tr'
 /*
@@ -24,6 +25,14 @@ function FormularioContacto() {
   const [estado, setEstado] = useState<Estado>('preencher')
   const emailRef = useRef<HTMLInputElement>(null)
   const telefoneRef = useRef<HTMLInputElement>(null)
+  const confirmacaoRef = useRef<HTMLDivElement>(null)
+
+  // O botão de enviar fica no fundo do formulário: depois do envio, a página sobe até à confirmação
+  useEffect(() => {
+    if (estado !== 'enviado') return
+    confirmacaoRef.current?.focus({ preventScroll: true })
+    rolarPara('pedido-enviado')
+  }, [estado])
 
   // Pelo menos um contacto, e o contacto preferido tem de estar preenchido
   function validarContactos(form: HTMLFormElement) {
@@ -93,7 +102,13 @@ function FormularioContacto() {
 
   if (estado === 'enviado') {
     return (
-      <div role="status" className="rounded-sm border border-mare bg-espuma p-8">
+      <div
+        ref={confirmacaoRef}
+        id="pedido-enviado"
+        role="status"
+        tabIndex={-1}
+        className="scroll-mt-40 rounded-sm border border-mare bg-espuma p-8 outline-none sm:scroll-mt-28"
+      >
         <h3 className="font-serif text-[1.75rem] leading-tight text-abrigo">{tr('Obrigado pela sua confiança!')}</h3>
         <div className="mt-3 space-y-3 text-lg text-tinta">
           <p>{tr('Recebemos a sua mensagem e entraremos em contacto consigo assim que possível.')}</p>

@@ -157,8 +157,23 @@
   }
 }
 
+/*
+  Ao mudar de página, o conteúdo aparece aos poucos em vez de abrir de repente.
+  Só opacidade e sem «fill-mode»: no fim não fica nenhum efeito que tape o visor de fotografias.
+*/
+.transicao-pagina {
+  animation: pagina-aparece 0.5s ease-out;
+}
+
+@keyframes pagina-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .feixe {
+  .feixe,
+  .transicao-pagina {
     animation: none;
   }
 
