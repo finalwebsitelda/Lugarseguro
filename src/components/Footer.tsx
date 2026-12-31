@@ -8,6 +8,9 @@ import { tr } from '../i18n/tr'
 // Ano do copyright, calculado uma vez ao carregar o site
 const ano = new Date().getFullYear()
 
+// Autor do site, com ligação para o portfólio
+const desenvolvedor = { nome: 'William Lima Jr', url: 'https://www.williamlimajr.com/' }
+
 // Rodapé: contactos, moradas, horário, redes, páginas legais e linhas de apoio
 function Footer() {
   const { pathname } = useLocation()
@@ -99,12 +102,24 @@ function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="site-container flex flex-col gap-4 pt-6 pb-24 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+        {/* No computador são três colunas; as laterais têm a mesma largura para o crédito ficar mesmo ao centro */}
+        <div className="site-container grid gap-4 pt-6 pb-24 text-[0.8125rem] text-white/60 md:justify-items-center xl:grid-cols-[1fr_auto_1fr] xl:items-center">
           {/* Dados de identificação da entidade (empresa e NIF) a acrescentar quando a clínica os confirmar */}
-          <p>
+          <p className="xl:justify-self-start">
             © {ano} {tr('Lugar Seguro, Clínica de Psicologia e Hipnose Clínica.')}
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <p>
+            {tr('Site desenvolvido por')}{' '}
+            <a
+              href={desenvolvedor.url}
+              target="_blank"
+              rel="noopener"
+              className="whitespace-nowrap text-white/80 underline underline-offset-4 hover:text-white"
+            >
+              {desenvolvedor.nome}
+            </a>
+          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 xl:gap-x-4 xl:justify-self-end">
             <li>
               <Link to="/termos-e-condicoes" className="hover:text-white hover:underline">
                 {tr('Termos e condições')}
